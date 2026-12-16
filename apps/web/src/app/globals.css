@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* =========================================
+   FLIPBOOK DESIGN SYSTEM
+========================================= */
+
+:root {
+  /* Brand colors */
+  --brand-gold: #DFAC17;
+  --brand-charcoal: #171717;
+  --brand-white: #FFFFFF;
+  --brand-off-white: #F5F5F2;
+  --brand-dark-gray: #333333;
+
+  /* Application colors */
+  --background: var(--brand-white);
+  --foreground: var(--brand-dark-gray);
+
+  /* Interface colors */
+  --border: #E7E7E2;
+  --muted: #858585;
+  --surface: var(--brand-off-white);
+
+  color-scheme: light;
+}
+
+/* =========================================
+   TAILWIND CSS THEME
+========================================= */
+
+@theme inline {
+  /* Default colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Brand colors */
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-charcoal: var(--brand-charcoal);
+  --color-brand-white: var(--brand-white);
+  --color-brand-off-white: var(--brand-off-white);
+  --color-brand-dark-gray: var(--brand-dark-gray);
+
+  /* Interface colors */
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text selection */
+
+::selection {
+  background: var(--brand-gold);
+  color: var(--brand-charcoal);
+}
+
+/* =========================================
+   PAGE TRANSITIONS
+========================================= */
+
+@keyframes page-next {
+  from {
+    opacity: 0.5;
+    transform: perspective(1200px) rotateY(-12deg) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes page-previous {
+  from {
+    opacity: 0.5;
+    transform: perspective(1200px) rotateY(12deg) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-page-next {
+  animation: page-next 350ms ease-out;
+  transform-origin: left center;
+}
+
+.animate-page-previous {
+  animation: page-previous 350ms ease-out;
+  transform-origin: right center;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
