@@ -1,3 +1,4 @@
+
 {
   "name": "flipbook",
   "version": "0.0.0",
@@ -13,5 +14,13 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3"
+  "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @flipbook/web --filter @flipbook/api dev",
+    "dev:web": "pnpm --filter @flipbook/web dev",
+    "dev:api": "pnpm --filter @flipbook/api dev",
+    "start:api": "pnpm --filter @flipbook/api start",
+    "build": "pnpm --filter @flipbook/web build && pnpm --filter @flipbook/api build",
+    "typecheck": "pnpm --filter @flipbook/api typecheck"
+  }
 }
