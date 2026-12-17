@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { API_URL } from "@/lib/api";
-import DashboardClient from "@/components/dashboard-client";
+import DashboardClient from "@/components/Dashboard/dashboard-client";
 
 export const instant = false;
 
